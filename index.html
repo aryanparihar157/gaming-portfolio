@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aryan Parihar · Game Developer Portfolio</title>
+  <meta name="description" content="Gaming portfolio of Aryan Parihar — game developer building in Unity 6 and Roblox Studio. Explore four playable worlds: Wildbound: Creature Quest, Survival Engine, Dragon's Reach, and Ruin Heist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#games">Skip to games</a>
+
+  <nav aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><b>Aryan<i>.</i>dev</b></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#games">Games</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="band hero" id="top">
+    <div class="wrap">
+      <div class="top">
+        <div class="hero-title-col">
+          <div class="hero-eyebrow">Level Select · Game Dev Portfolio</div>
+          <h1>
+            Aryan Parihar
+            <span>Game developer building in Unity 6 and Roblox Studio</span>
+          </h1>
+        </div>
+
+        <div class="hero-bio-col">
+          <p class="hero-bio">
+            CSE student at Lovely Professional University. I build worlds people can explore: creature-catching adventures, survival forests, dragon fights and stealth heists.
+          </p>
+          <div class="stats" aria-label="Portfolio summary">
+            <div class="stat">
+              <strong>4</strong>
+              <span>games in progress</span>
+            </div>
+            <div class="stat">
+              <strong>2</strong>
+              <span>engines</span>
+            </div>
+            <div class="stat">
+              <strong>C# · Luau</strong>
+              <span>languages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map" aria-label="Interactive level select map">
+        <svg id="world-map" viewBox="0 0 1200 430" role="img" aria-label="Level select map with four worlds: Wildbound, Survival Engine, Dragon's Reach, and Ruin Heist">
+          <defs>
+            <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2b1f45"/>
+              <stop offset="55%" stop-color="#5a2d4f"/>
+              <stop offset="100%" stop-color="#c2553f"/>
+            </linearGradient>
+            <linearGradient id="msea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d4a63"/>
+              <stop offset="100%" stop-color="#122c3d"/>
+            </linearGradient>
+            <radialGradient id="moonglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Dusk sky -->
+          <rect width="1200" height="270" fill="url(#msky)"/>
+          <g id="stars"></g>
+
+          <!-- Crescent moon -->
+          <circle cx="1015" cy="76" r="56" fill="url(#moonglow)"/>
+          <circle cx="1015" cy="76" r="24" fill="#ffe5a3"/>
+          <circle cx="1025" cy="70" r="21" fill="#3b2349"/>
+
+          <!-- Distant mountain range -->
+          <path d="M0 265 L95 190 L185 235 L310 165 L430 230 L565 172 L700 225 L830 160 L965 228 L1095 178 L1200 230 L1200 270 L0 270 Z" fill="#2d1d3c" opacity="0.72"/>
+          <path d="M0 268 L145 212 L255 246 L390 196 L520 242 L645 204 L795 245 L920 198 L1055 244 L1200 208 L1200 270 L0 270 Z" fill="#211730" opacity="0.88"/>
+
+          <!-- Ocean -->
+          <rect y="268" width="1200" height="162" fill="url(#msea)"/>
+          <g stroke="#7bc8e8" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round">
+            <line x1="55" y1="292" x2="130" y2="292"/>
+            <line x1="255" y1="316" x2="365" y2="316"/>
+            <line x1="540" y1="302" x2="640" y2="302"/>
+            <line x1="840" y1="322" x2="945" y2="322"/>
+            <line x1="120" y1="378" x2="245" y2="378"/>
+            <line x1="410" y1="392" x2="530" y2="392"/>
+            <line x1="705" y1="382" x2="825" y2="382"/>
+            <line x1="990" y1="396" x2="1110" y2="396"/>
+          </g>
+
+          <!-- Dotted golden route connecting the 4 worlds -->
+          <path d="M175 300 Q320 245 470 290 T770 285 T1050 300" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-dasharray="8 10" stroke-linecap="round" opacity="0.85"/>
+
+          <!-- World 1 Island: Wildbound -->
+          <a href="#wildbound" class="map-island" data-world="wildbound" aria-label="Jump to World 1: Wildbound: Creature Quest">
+            <ellipse cx="175" cy="316" rx="92" ry="22" fill="#0d2230" opacity="0.6"/>
+            <path d="M98 308 Q175 268 252 308 Q228 328 175 330 Q122 328 98 308 Z" fill="#3a6b35"/>
+            <path d="M110 304 Q175 274 240 304 Q212 318 175 318 Q138 318 110 304 Z" fill="#63aa42"/>
+            <!-- Mini tall grass & creature silhouette -->
+            <path d="M135 294 L141 278 L146 294 M148 295 L155 275 L160 295 M192 294 L198 278 L204 294" stroke="#8bd450" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="175" cy="300" r="19" fill="none" stroke="#ffd166" stroke-width="2" class="pulse"/>
+            <circle cx="175" cy="300" r="14" fill="#8bd450" stroke="#15111d" stroke-width="3" class="node"/>
+            <text x="175" y="305" text-anchor="middle" fill="#15111d" font-size="13" font-weight="700">1</text>
+            <text x="175" y="362" text-anchor="middle" fill="#f3eee6" font-size="17" font-weight="700">Wildbound</text>
+            <text x="175" y="382" text-anchor="middle" fill="#b9b0c6" font-size="12" font-weight="600">World 1 · Roblox</text>
+          </a>
+
+          <!-- World 2 Island: Survival Engine -->
+          <a href="#survival" class="map-island" data-world="survival" aria-label="Jump to World 2: Survival Engine">
+            <ellipse cx="470" cy="308" rx="94" ry="22" fill="#0d2230" opacity="0.6"/>
+            <path d="M392 298 Q470 258 548 298 Q522 320 470 322 Q418 320 392 298 Z" fill="#2c5364"/>
+            <path d="M406 294 Q470 264 534 294 Q508 310 470 310 Q432 310 406 294 Z" fill="#46816b"/>
+            <!-- Mini pine trees -->
+            <polygon points="434,290 444,264 454,290" fill="#224a38"/>
+            <polygon points="492,290 503,260 514,290" fill="#224a38"/>
+            <circle cx="470" cy="290" r="14" fill="#5ec8f2" stroke="#15111d" stroke-width="3" class="node"/>
+            <text x="470" y="295" text-anchor="middle" fill="#15111d" font-size="13" font-weight="700">2</text>
+            <text x="470" y="354" text-anchor="middle" fill="#f3eee6" font-size="17" font-weight="700">Survival Engine</text>
+            <text x="470" y="374" text-anchor="middle" fill="#b9b0c6" font-size="12" font-weight="600">World 2 · Unity</text>
+          </a>
+
+          <!-- World 3 Island: Dragon's Reach -->
+          <a href="#dragon" class="map-island" data-world="dragon" aria-label="Jump to World 3: Dragon's Reach">
+            <ellipse cx="770" cy="304" rx="94" ry="22" fill="#0d2230" opacity="0.6"/>
+            <path d="M692 294 Q770 252 848 294 Q824 316 770 318 Q716 316 692 294 Z" fill="#4a2127"/>
+            <path d="M708 289 Q770 245 832 289 L796 270 L770 248 L744 270 Z" fill="#702b28"/>
+            <!-- Mini jagged peak -->
+            <polygon points="755,272 770,240 786,272" fill="#a63728"/>
+            <circle cx="770" cy="285" r="14" fill="#ff5a36" stroke="#15111d" stroke-width="3" class="node"/>
+            <text x="770" y="290" text-anchor="middle" fill="#15111d" font-size="13" font-weight="700">3</text>
+            <text x="770" y="350" text-anchor="middle" fill="#f3eee6" font-size="17" font-weight="700">Dragon's Reach</text>
+            <text x="770" y="370" text-anchor="middle" fill="#b9b0c6" font-size="12" font-weight="600">World 3 · Unity</text>
+          </a>
+
+          <!-- World 4 Island: Ruin Heist -->
+          <a href="#heist" class="map-island" data-world="heist" aria-label="Jump to World 4: Ruin Heist">
+            <ellipse cx="1050" cy="316" rx="92" ry="22" fill="#0d2230" opacity="0.6"/>
+            <path d="M972 308 Q1050 268 1128 308 Q1102 328 1050 330 Q998 328 972 308 Z" fill="#3a334e"/>
+            <path d="M986 304 Q1050 274 1114 304 Q1086 318 1050 318 Q1014 318 986 304 Z" fill="#52486c"/>
+            <!-- Mini ruin pillars -->
+            <rect x="1012" y="274" width="8" height="22" rx="1" fill="#7b6f9b"/>
+            <rect x="1080" y="274" width="8" height="22" rx="1" fill="#7b6f9b"/>
+            <rect x="1009" y="270" width="82" height="5" rx="1" fill="#9a8ebe"/>
+            <circle cx="1050" cy="300" r="14" fill="#ffd166" stroke="#15111d" stroke-width="3" class="node"/>
+            <text x="1050" y="305" text-anchor="middle" fill="#15111d" font-size="13" font-weight="700">4</text>
+            <text x="1050" y="362" text-anchor="middle" fill="#f3eee6" font-size="17" font-weight="700">Ruin Heist</text>
+            <text x="1050" y="382" text-anchor="middle" fill="#b9b0c6" font-size="12" font-weight="600">World 4 · Unity</text>
+          </a>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band games" id="games">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Games</h2>
+            <p class="lead">Four worlds, two engines. Each one taught me something different, from gameplay loops and enemy AI to monetisation that stays fair.</p>
+          </div>
+          <div class="engine-filter" role="group" aria-label="Filter worlds by engine">
+            <button type="button" class="filter-pill is-active" data-filter="all">All Worlds (4)</button>
+            <button type="button" class="filter-pill" data-filter="roblox">Roblox Studio (1)</button>
+            <button type="button" class="filter-pill" data-filter="unity">Unity (3)</button>
+          </div>
+        </div>
+
+        <!-- World 1: Wildbound -->
+        <article class="game" id="wildbound" data-engine="roblox" style="--c: var(--grass)">
+          <div class="art">
+            <svg id="svg-wildbound" viewBox="0 0 640 400" role="img" aria-label="Creature encounter in tall grass">
+              <defs>
+                <linearGradient id="w1sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7fd3f5"/>
+                  <stop offset="100%" stop-color="#d9f3ff"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#w1sky)"/>
+              <circle cx="535" cy="74" r="34" fill="#fff2a6"/>
+              <circle cx="535" cy="74" r="46" fill="#fff2a6" opacity="0.25"/>
+              <!-- Clouds -->
+              <g fill="#ffffff" opacity="0.82">
+                <ellipse cx="130" cy="78" rx="44" ry="16"/>
+                <ellipse cx="155" cy="70" rx="28" ry="14"/>
+                <ellipse cx="350" cy="96" rx="38" ry="13"/>
+              </g>
+              <!-- Rolling green hills -->
+              <path d="M0 240 Q170 185 340 235 T640 215 L640 400 L0 400 Z" fill="#63b546"/>
+              <path d="M0 275 Q220 240 420 278 T640 262 L640 400 L0 400 Z" fill="#4b9935"/>
+              <rect y="310" width="640" height="90" fill="#3a7d28"/>
+
+              <!-- Procedural tall grass -->
+              <g id="grass1"></g>
+
+              <!-- Flamkit creature -->
+              <g id="flamkit" transform="translate(420, 178)">
+                <ellipse cx="42" cy="108" rx="48" ry="11" fill="#234d18" opacity="0.45"/>
+                <!-- Tail -->
+                <path d="M74 78 Q118 48 106 16 Q88 30 78 46 Q68 58 64 74 Z" fill="#ff6b35"/>
+                <path d="M98 24 Q108 18 105 34 Q96 42 88 36 Z" fill="#ffd166"/>
+                <!-- Body -->
+                <ellipse cx="42" cy="74" rx="36" ry="30" fill="#ff6b35"/>
+                <ellipse cx="32" cy="80" rx="18" ry="18" fill="#ffe0a3"/>
+                <!-- Head -->
+                <circle cx="30" cy="40" r="28" fill="#ff6b35"/>
+                <!-- Ears -->
+                <polygon points="8,24 2,-8 26,14" fill="#ff6b35"/>
+                <polygon points="9,19 5,-2 22,14" fill="#ffd166"/>
+                <polygon points="36,14 54,-10 56,26" fill="#ff6b35"/>
+                <polygon points="40,14 52,-3 52,21" fill="#ffd166"/>
+                <!-- Eyes & snout -->
+                <circle cx="19" cy="39" r="5" fill="#15111d"/>
+                <circle cx="17" cy="37" r="1.8" fill="#ffffff"/>
+                <circle cx="38" cy="39" r="5" fill="#15111d"/>
+                <circle cx="36" cy="37" r="1.8" fill="#ffffff"/>
+                <ellipse cx="28" cy="48" rx="4" ry="2.5" fill="#15111d"/>
+                <!-- Paws -->
+                <ellipse cx="22" cy="100" rx="10" ry="6" fill="#e65322"/>
+                <ellipse cx="56" cy="100" rx="10" ry="6" fill="#e65322"/>
+              </g>
+
+              <!-- Battle HUD box -->
+              <g transform="translate(22, 266)">
+                <rect width="340" height="112" rx="14" fill="#15111d" fill-opacity="0.92" stroke="#8bd450" stroke-width="2.5"/>
+                <text id="wildbound-hud-title" x="20" y="34" fill="#f3eee6" font-size="16" font-weight="700">A wild Flamkit appeared!</text>
+                <text id="wildbound-hud-sub" x="20" y="56" fill="#b9b0c6" font-size="12" font-family="Rubik, sans-serif">Starter Lv. 5 · Fire-type · Click a move</text>
+                <g class="svg-btn" id="btn-fight" transform="translate(20, 68)" role="button" tabindex="0" aria-label="Test Fight action in Wildbound preview">
+                  <rect width="140" height="30" rx="7" fill="#ff5a36"/>
+                  <text x="70" y="20" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">FIGHT</text>
+                </g>
+                <g class="svg-btn" id="btn-run" transform="translate(174, 68)" role="button" tabindex="0" aria-label="Test Run action in Wildbound preview">
+                  <rect width="140" height="30" rx="7" fill="#2d263b" stroke="#4c4260" stroke-width="1.5"/>
+                  <text x="70" y="20" text-anchor="middle" fill="#f3eee6" font-size="13" font-weight="700">RUN</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="copy">
+            <div class="tags">
+              <span class="tag on">Roblox Studio</span>
+              <span class="tag">Luau</span>
+              <span class="tag">Multiplayer</span>
+            </div>
+            <h3>
+              <small>World 1 · Creature-catching RPG</small>
+              Wildbound: Creature Quest
+            </h3>
+            <p>A creature-catching adventure in the spirit of classic monster RPGs, with every creature and name designed from scratch. Wander the tall grass, trigger wild encounters and build your team.</p>
+            <ul>
+              <li>Starting map with tall-grass random encounters and a Fight / Run battle UI</li>
+              <li>Three original starter creatures defined in a data-driven ModuleScript</li>
+              <li>Fair monetisation only: VIP pass, partner hats, speed shoes and orb bundles, nothing pay-to-win</li>
+              <li>Next up: trainer battles and coins, evolution, a beach and cave area, PvP and trading</li>
+            </ul>
+            <div class="meta">
+              <div class="meta-cell">
+                <span>Status</span>
+                <strong>Preparing public launch</strong>
+              </div>
+              <div class="meta-cell">
+                <span>Role</span>
+                <strong>Solo dev, design and scripting</strong>
+              </div>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="btn-notes" data-world-notes="wildbound">View System Breakdown</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- World 2: Survival Engine -->
+        <article class="game" id="survival" data-engine="unity" style="--c: var(--sky)">
+          <div class="art">
+            <svg id="svg-survival" viewBox="0 0 640 400" role="img" aria-label="Third-person survival scene by a river in a pine forest">
+              <defs>
+                <linearGradient id="w2sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f6a96b"/>
+                  <stop offset="55%" stop-color="#f7d9a8"/>
+                  <stop offset="100%" stop-color="#cde6c5"/>
+                </linearGradient>
+                <linearGradient id="w2sky-night" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#111a33"/>
+                  <stop offset="60%" stop-color="#1f3557"/>
+                  <stop offset="100%" stop-color="#2c4e63"/>
+                </linearGradient>
+                <linearGradient id="w2river" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7fd0f0"/>
+                  <stop offset="100%" stop-color="#3a9ac4"/>
+                </linearGradient>
+              </defs>
+              <rect id="survival-sky-rect" width="640" height="400" fill="url(#w2sky)"/>
+              <circle id="survival-celestial" cx="520" cy="68" r="28" fill="#ffe7a8" opacity="0.9"/>
+
+              <!-- Distant pines -->
+              <g id="farpines" opacity="0.55"></g>
+
+              <!-- Terrain grass -->
+              <path d="M0 242 Q160 225 320 238 T640 232 L640 400 L0 400 Z" fill="#5e9c49"/>
+
+              <!-- Winding river -->
+              <path d="M295 236 Q335 280 285 325 T330 400 L435 400 Q390 325 425 280 T370 236 Z" fill="url(#w2river)"/>
+
+              <!-- Wooden bridge -->
+              <g transform="translate(278, 286)">
+                <rect x="0" y="8" width="142" height="18" rx="3" fill="#7c4f2b"/>
+                <rect x="6" y="4" width="14" height="26" rx="2" fill="#5c391e"/>
+                <rect x="122" y="4" width="14" height="26" rx="2" fill="#5c391e"/>
+                <line x1="0" y1="12" x2="142" y2="12" stroke="#a36e42" stroke-width="2"/>
+              </g>
+
+              <!-- Foreground pine trees -->
+              <g fill="#234d2c">
+                <polygon points="42,272 72,165 102,272"/>
+                <polygon points="50,225 72,145 94,225" fill="#2d6338"/>
+                <polygon points="108,282 132,190 156,282"/>
+                <polygon points="510,278 542,162 574,278"/>
+                <polygon points="564,288 594,185 624,288" fill="#2d6338"/>
+              </g>
+
+              <!-- Player character (left bank) -->
+              <g transform="translate(154, 244)">
+                <ellipse cx="18" cy="76" rx="18" ry="5" fill="#294a21" opacity="0.5"/>
+                <rect x="11" y="48" width="6" height="24" rx="2" fill="#2f3f58"/>
+                <rect x="20" y="48" width="6" height="24" rx="2" fill="#2f3f58"/>
+                <rect x="8" y="22" width="20" height="28" rx="5" fill="#3b7bb8"/>
+                <circle cx="18" cy="12" r="10" fill="#f0c4a0"/>
+                <path d="M8 10 Q18 0 28 10 Z" fill="#3a2a24"/>
+              </g>
+
+              <!-- Purple Chomper enemy (right bank) -->
+              <g transform="translate(474, 272)">
+                <ellipse cx="26" cy="40" rx="24" ry="6" fill="#294a21" opacity="0.5"/>
+                <path d="M4 36 Q4 8 26 8 Q48 8 48 36 Z" fill="#7c3ea3"/>
+                <circle cx="17" cy="21" r="4" fill="#ffd166"/>
+                <circle cx="35" cy="21" r="4" fill="#ffd166"/>
+                <path d="M13 31 L19 26 L26 31 L33 26 L39 31" fill="none" stroke="#ffffff" stroke-width="2"/>
+              </g>
+
+              <!-- Circular minimap / compass HUD -->
+              <g class="svg-btn" id="survival-cycle-btn" transform="translate(56, 336)" role="button" tabindex="0" aria-label="Toggle day and night cycle in Survival Engine preview">
+                <circle cx="0" cy="0" r="34" fill="#15111d" fill-opacity="0.88" stroke="#5ec8f2" stroke-width="2.5"/>
+                <polygon points="0,-24 6,0 -6,0" fill="#ff5a36"/>
+                <polygon points="0,24 6,0 -6,0" fill="#8b829c"/>
+                <text x="0" y="30" text-anchor="middle" fill="#f3eee6" font-size="10" font-weight="700">N</text>
+              </g>
+
+              <!-- 8-slot hotbar -->
+              <g id="survival-hotbar" transform="translate(198, 344)">
+                <rect x="-6" y="-6" width="256" height="40" rx="8" fill="#15111d" fill-opacity="0.86" stroke="#3a3049" stroke-width="1.5"/>
+                <g class="hotbar-slot is-selected" data-slot="0" data-label="Axe">
+                  <rect x="0" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#5ec8f2" stroke-width="2"/>
+                  <rect x="8" y="8" width="12" height="12" rx="2" fill="#c77d46"/>
+                </g>
+                <g class="hotbar-slot" data-slot="1" data-label="Berries">
+                  <rect x="31" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#3a3049" stroke-width="1.5"/>
+                  <circle cx="45" cy="14" r="6" fill="#8bd450"/>
+                </g>
+                <g class="hotbar-slot" data-slot="2" data-label="Torch">
+                  <rect x="62" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#3a3049" stroke-width="1.5"/>
+                  <circle cx="76" cy="14" r="5" fill="#ffd166"/>
+                </g>
+                <g class="hotbar-slot" data-slot="3" data-label="Empty">
+                  <rect x="93" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#3a3049" stroke-width="1.5"/>
+                </g>
+                <g class="hotbar-slot" data-slot="4" data-label="Empty">
+                  <rect x="124" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#3a3049" stroke-width="1.5"/>
+                </g>
+                <g class="hotbar-slot" data-slot="5" data-label="Empty">
+                  <rect x="155" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#3a3049" stroke-width="1.5"/>
+                </g>
+                <g class="hotbar-slot" data-slot="6" data-label="Empty">
+                  <rect x="186" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#3a3049" stroke-width="1.5"/>
+                </g>
+                <g class="hotbar-slot" data-slot="7" data-label="Empty">
+                  <rect x="217" y="0" width="28" height="28" rx="4" fill="#251e33" stroke="#3a3049" stroke-width="1.5"/>
+                </g>
+              </g>
+              <text id="survival-hud-status" x="320" y="330" text-anchor="middle" fill="#15111d" font-size="11" font-family="Rubik, sans-serif" font-weight="600">Daylight · Equipped: Axe (click compass or hotbar)</text>
+            </svg>
+          </div>
+
+          <div class="copy">
+            <div class="tags">
+              <span class="tag on">Unity 6.3 LTS</span>
+              <span class="tag">C#</span>
+              <span class="tag">Cinemachine</span>
+              <span class="tag">Team project</span>
+            </div>
+            <h3>
+              <small>World 2 · Third-person survival</small>
+              Survival Engine
+            </h3>
+            <p>A third-person survival game set by a river in a stylised pine forest. Gather, manage your inventory and survive the night while Chompers roam the woods.</p>
+            <ul>
+              <li>Dynamic day and night cycle with moonlight</li>
+              <li>Chomper enemies, player inventory manager and a survival HUD</li>
+              <li>Circular minimap and compass plus a hotbar for quick items</li>
+              <li>Tiled terrain, water, bridges and a Cinemachine follow camera</li>
+            </ul>
+            <div class="meta">
+              <div class="meta-cell">
+                <span>Team</span>
+                <strong>Aryan Parihar, Piyush Raj</strong>
+              </div>
+              <div class="meta-cell">
+                <span>Deliverable</span>
+                <strong>College project with a full GDD</strong>
+              </div>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="btn-notes" data-world-notes="survival">View System Breakdown</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- World 3: Dragon's Reach -->
+        <article class="game" id="dragon" data-engine="unity" style="--c: var(--ember)">
+          <div class="art">
+            <svg id="svg-dragon" viewBox="0 0 640 400" role="img" aria-label="Knight facing a dragon boss">
+              <defs>
+                <linearGradient id="w3sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2a1420"/>
+                  <stop offset="100%" stop-color="#7a2a22"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#w3sky)"/>
+
+              <!-- Jagged dark mountains -->
+              <path d="M0 300 L95 190 L185 260 L295 160 L410 255 L520 175 L640 265 L640 400 L0 400 Z" fill="#1d0d15"/>
+              <rect y="312" width="640" height="88" fill="#14090f"/>
+
+              <!-- Procedural glowing embers -->
+              <g id="embers"></g>
+
+              <!-- Boss HP bar -->
+              <g transform="translate(150, 26)">
+                <rect width="340" height="14" rx="7" fill="#15111d" stroke="#57353c" stroke-width="2"/>
+                <rect id="dragon-hp-fill" x="3" y="3" width="234" height="8" rx="4" fill="#ff5a36"/>
+                <text id="dragon-hp-label" x="170" y="34" text-anchor="middle" fill="#f3eee6" font-size="13" font-weight="700">Ancient Dragon</text>
+              </g>
+
+              <!-- Knight with glowing sword -->
+              <g class="svg-btn" id="knight-strike-btn" transform="translate(115, 224)" role="button" tabindex="0" aria-label="Strike Ancient Dragon in preview">
+                <ellipse cx="26" cy="96" rx="28" ry="7" fill="#090407" opacity="0.6"/>
+                <!-- Cape -->
+                <path d="M16 30 L0 86 L24 84 Z" fill="#8f2424"/>
+                <!-- Legs & torso -->
+                <rect x="16" y="60" width="8" height="32" rx="2" fill="#636b7d"/>
+                <rect x="28" y="60" width="8" height="32" rx="2" fill="#636b7d"/>
+                <rect x="13" y="26" width="26" height="36" rx="5" fill="#8f98ab"/>
+                <!-- Helmet -->
+                <rect x="16" y="4" width="20" height="22" rx="6" fill="#a8b2c4"/>
+                <rect x="24" y="12" width="11" height="4" rx="1" fill="#15111d"/>
+                <!-- Glowing sword -->
+                <polygon points="44,44 102,4 106,8 48,48" fill="#ffffff"/>
+                <polygon points="44,44 102,4 106,8 48,48" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.65"/>
+                <rect x="38" y="40" width="12" height="6" rx="2" transform="rotate(-35 44 43)" fill="#ffd166"/>
+              </g>
+
+              <!-- Red horned dragon -->
+              <g id="dragon-boss" transform="translate(328, 96)">
+                <ellipse cx="145" cy="224" rx="110" ry="14" fill="#090407" opacity="0.6"/>
+                <!-- Wings -->
+                <path d="M126 96 L220 12 L255 82 L202 108 L266 130 L175 154 Z" fill="#9e2422"/>
+                <!-- Tail -->
+                <path d="M180 185 Q265 198 282 145 Q268 184 185 206 Z" fill="#b82925"/>
+                <!-- Body -->
+                <ellipse cx="148" cy="166" rx="66" ry="52" fill="#cc3229"/>
+                <ellipse cx="122" cy="172" rx="34" ry="38" fill="#e86f43"/>
+                <!-- Neck & head -->
+                <path d="M98 134 Q68 96 68 62 L98 62 Q105 98 124 128 Z" fill="#cc3229"/>
+                <path d="M22 54 L86 38 L108 66 L54 84 L20 70 Z" fill="#cc3229"/>
+                <!-- Horns -->
+                <polygon points="82,42 114,6 98,48" fill="#ffd166"/>
+                <polygon points="94,46 128,22 106,54" fill="#e6ac40"/>
+                <!-- Glowing eye & teeth -->
+                <circle cx="62" cy="54" r="5" fill="#ffd166"/>
+                <polygon points="32,72 38,80 44,72" fill="#f3eee6"/>
+                <polygon points="48,74 54,82 60,74" fill="#f3eee6"/>
+                <!-- Legs -->
+                <rect x="104" y="192" width="18" height="32" rx="4" fill="#9e2422"/>
+                <rect x="164" y="192" width="18" height="32" rx="4" fill="#9e2422"/>
+              </g>
+              <text x="320" y="382" text-anchor="middle" fill="#b9b0c6" font-size="11" font-family="Rubik, sans-serif">Click the knight to test a sword strike</text>
+            </svg>
+          </div>
+
+          <div class="copy">
+            <div class="tags">
+              <span class="tag on">Unity</span>
+              <span class="tag">C#</span>
+              <span class="tag">Boss AI</span>
+              <span class="tag">Souls-like</span>
+            </div>
+            <h3>
+              <small>World 3 · Action RPG</small>
+              Dragon's Reach
+            </h3>
+            <p>A third-person sword-combat game built around a dragon boss fight, growing into a Souls-inspired world with places to explore between the battles.</p>
+            <ul>
+              <li>Melee sword combat against a multi-phase dragon boss</li>
+              <li>Survival layer: inventory, foraging and eating to heal, day and night</li>
+              <li>Circular health and stamina gauges on the HUD</li>
+              <li>An explorable goblin town in Level 1 that connects into Level 2</li>
+            </ul>
+            <div class="meta">
+              <div class="meta-cell">
+                <span>Credits</span>
+                <strong>Aryan Parihar, Piyush Raj</strong>
+              </div>
+              <div class="meta-cell">
+                <span>Status</span>
+                <strong>Expanding levels</strong>
+              </div>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="btn-notes" data-world-notes="dragon">View System Breakdown</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- World 4: Ruin Heist -->
+        <article class="game" id="heist" data-engine="unity" style="--c: var(--gold)">
+          <div class="art">
+            <svg id="svg-heist" viewBox="0 0 640 400" role="img" aria-label="Thief sneaking past a guard toward a treasure chest in ruins">
+              <defs>
+                <linearGradient id="w4sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1c2a4a"/>
+                  <stop offset="100%" stop-color="#3f4f6e"/>
+                </linearGradient>
+                <radialGradient id="cone" cx="0%" cy="50%" r="100%">
+                  <stop offset="0%" stop-color="#ffd166" stop-opacity="0.62"/>
+                  <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#w4sky)"/>
+              <circle cx="110" cy="76" r="28" fill="#eef3ff" opacity="0.9"/>
+
+              <!-- Stone ruin pillars & archway -->
+              <g fill="#2b354d">
+                <rect x="64" y="128" width="44" height="202" rx="3"/>
+                <rect x="260" y="114" width="46" height="216" rx="3"/>
+                <rect x="466" y="138" width="44" height="192" rx="3"/>
+                <rect x="52" y="112" width="268" height="22" rx="3" fill="#374361"/>
+              </g>
+              <rect y="328" width="640" height="72" fill="#1e2538"/>
+
+              <!-- Guard vision cone -->
+              <polygon id="heist-cone" points="354,234 560,174 560,310" fill="url(#cone)"/>
+
+              <!-- Masked thief (left) -->
+              <g transform="translate(132, 246)">
+                <ellipse cx="18" cy="84" rx="20" ry="5" fill="#0d121d" opacity="0.6"/>
+                <rect x="10" y="54" width="7" height="28" rx="2" fill="#171b29"/>
+                <rect x="21" y="54" width="7" height="28" rx="2" fill="#171b29"/>
+                <rect x="7" y="26" width="24" height="32" rx="6" fill="#252c40"/>
+                <circle cx="19" cy="14" r="11" fill="#252c40"/>
+                <rect x="13" y="10" width="14" height="5" rx="2" fill="#f0c4a0"/>
+                <circle cx="23" cy="12" r="1.6" fill="#15111d"/>
+              </g>
+
+              <!-- Spear-wielding guard (center) -->
+              <g transform="translate(324, 218)">
+                <ellipse cx="20" cy="112" rx="22" ry="6" fill="#0d121d" opacity="0.6"/>
+                <line x1="34" y1="6" x2="34" y2="112" stroke="#b9c2d6" stroke-width="3"/>
+                <polygon points="34,-6 28,10 40,10" fill="#eef3ff"/>
+                <rect x="12" y="72" width="8" height="36" rx="2" fill="#323b54"/>
+                <rect x="22" y="72" width="8" height="36" rx="2" fill="#323b54"/>
+                <rect x="9" y="34" width="24" height="40" rx="5" fill="#70363f"/>
+                <circle cx="21" cy="20" r="12" fill="#9ea8be"/>
+                <rect x="16" y="17" width="12" height="4" rx="1" fill="#15111d"/>
+              </g>
+
+              <!-- Treasure chest with gold coins (right) -->
+              <g transform="translate(508, 272)">
+                <ellipse cx="36" cy="58" rx="40" ry="7" fill="#0d121d" opacity="0.6"/>
+                <rect x="4" y="20" width="64" height="36" rx="5" fill="#7c4b27" stroke="#ffd166" stroke-width="2"/>
+                <path d="M4 22 Q36 2 68 22 Z" fill="#995d31" stroke="#ffd166" stroke-width="2"/>
+                <rect x="30" y="24" width="12" height="14" rx="2" fill="#ffd166"/>
+                <circle cx="20" cy="18" r="5" fill="#ffd166"/>
+                <circle cx="34" cy="14" r="6" fill="#ffe58f"/>
+                <circle cx="48" cy="18" r="5" fill="#ffd166"/>
+              </g>
+
+              <!-- Alert badge -->
+              <g class="svg-btn" id="heist-alert-btn" transform="translate(454, 24)" role="button" tabindex="0" aria-label="Toggle guard alert state in Ruin Heist preview">
+                <rect id="heist-badge-bg" width="160" height="34" rx="8" fill="#15111d" fill-opacity="0.92" stroke="#ffd166" stroke-width="2"/>
+                <circle id="heist-badge-dot" cx="20" cy="17" r="5" fill="#ff5a36"/>
+                <text id="heist-badge-text" x="34" y="22" fill="#ffd166" font-size="13" font-weight="700">Guard alerted!</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="copy">
+            <div class="tags">
+              <span class="tag on">Unity</span>
+              <span class="tag">C#</span>
+              <span class="tag">NavMesh AI</span>
+              <span class="tag">Stealth</span>
+            </div>
+            <h3>
+              <small>World 4 · Stealth heist</small>
+              Ruin Heist
+            </h3>
+            <p>Slip into an ancient ruin, find the treasure chest and get out alive. The moment you step inside, a guard starts hunting you.</p>
+            <ul>
+              <li>Navigable ruin level built around a single clear goal</li>
+              <li>Guard AI that detects the player on entry and gives chase</li>
+              <li>Steal-and-escape loop with win and lose states</li>
+              <li>Also built a streamlined version as a college assessment</li>
+            </ul>
+            <div class="meta">
+              <div class="meta-cell">
+                <span>Scope</span>
+                <strong>Core loop prototype</strong>
+              </div>
+              <div class="meta-cell">
+                <span>Role</span>
+                <strong>Solo dev</strong>
+              </div>
+            </div>
+            <div class="game-actions">
+              <button type="button" class="btn-notes" data-world-notes="heist">View System Breakdown</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band tk" id="toolkit">
+      <div class="wrap">
+        <h2>Toolkit</h2>
+        <div class="grid">
+          <div class="card" style="--c: var(--sky)">
+            <h3>Unity 6</h3>
+            <p>C# gameplay scripting, Animator and state machines, Cinemachine cameras, Terrain tools, NavMesh enemy AI, UI Toolkit HUDs.</p>
+          </div>
+          <div class="card" style="--c: var(--grass)">
+            <h3>Roblox Studio</h3>
+            <p>Luau, ModuleScripts for game data, client/server RemoteEvents, encounter systems, Game Passes and Developer Products.</p>
+          </div>
+          <div class="card" style="--c: var(--gold)">
+            <h3>Game design</h3>
+            <p>Game design documents, core loops, boss and encounter design, fair monetisation that never sells power.</p>
+          </div>
+          <div class="card" style="--c: var(--gold)">
+            <h3>Engineering</h3>
+            <p>Git and GitHub, team collaboration, plus full-stack (MERN) and AI projects outside games.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band about" id="about">
+      <div class="wrap">
+        <h2>About me</h2>
+        <div class="cols">
+          <div class="about-bio">
+            <p>I'm Aryan, a B.Tech Computer Science student at Lovely Professional University in Punjab, India. I learn best by building, so most of what I know comes from shipping playable prototypes and pushing them further.</p>
+            <p>Away from games I build AI and web projects, including a browser-controlling agent and an ML system for spotting anomalies in weather-station data.</p>
+            <p>Thanks to my teammate Piyush Raj, and to Mrs. Manpreet Kaur for her guidance on my college game projects.</p>
+          </div>
+
+          <ol class="tl">
+            <li>
+              <b>2023</b>
+              <span>Started B.Tech CSE at LPU</span>
+            </li>
+            <li>
+              <b>Unity projects</b>
+              <span>Ruin Heist, Dragon's Reach and Survival Engine with a full GDD</span>
+            </li>
+            <li>
+              <b>Roblox</b>
+              <span>Wildbound: Creature Quest, heading for public launch</span>
+            </li>
+            <li>
+              <b>Now</b>
+              <span>Looking for a remote internship in game dev, full-stack or AI</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact">
+      <div class="wrap">
+        <div class="box">
+          <div class="box-copy">
+            <h2>Let's build something playable</h2>
+            <p>Open to remote internships and collaborations in game development, full-stack and AI.</p>
+            <div class="contact-actions">
+              <a class="cta-btn primary" href="mailto:parihararyan88089@gmail.com">Email Aryan</a>
+              <button type="button" class="cta-btn" id="copy-email-btn" data-copy="parihararyan88089@gmail.com">Copy Email</button>
+              <a class="cta-btn" href="https://github.com/aryanparihar157" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="cta-btn" href="https://www.linkedin.com/in/aryanparihar987/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt>Name</dt>
+              <dd>Aryan Parihar</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Punjab, India</dd>
+            </div>
+            <div>
+              <dt>Looking for</dt>
+              <dd>Remote internship</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Aryan Parihar · Game developer · Built with care, one world at a time.</p>
+      <div class="footer-links">
+        <a href="https://github.com/aryanparihar157" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/aryanparihar987/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:parihararyan88089@gmail.com">parihararyan88089@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- System Breakdown Modal -->
+  <div class="modal" id="notes-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close system breakdown">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
