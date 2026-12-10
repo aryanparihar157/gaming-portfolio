@@ -1,33 +1,24 @@
-# Aryan Parihar — Game Developer Portfolio
+# aryan. — Game Developer Portfolio
 
-A full gaming portfolio featuring high-resolution stylized gameplay screenshots and interactive HUD previews for five worlds built in **Unity 6** and **Roblox Studio**, hosted with **Streamlit** (plus a standalone static HTML/CSS/JS version).
+A Swiss neo-brutalist game developer portfolio for **Aryan Parihar**, featuring high-resolution gameplay screenshots, Light/Dark theme switching (`#b2c7ab` ↔ `#6a0c06`), live world clocks, technical breakdowns, an interactive CV sheet, and playable HTML5 Canvas mini-demos inside the 16:9 stage.
 
-## Worlds Featured
+## Featured Worlds
 
-1. **World 1 · Wildbound: Creature Quest** (`Roblox Studio` / `Luau`) — Creature-catching RPG with tall-grass encounters, ModuleScript data architecture, and fair monetisation.
-2. **World 2 · Survival Engine** (`Unity 6.3 LTS` / `C#`) — Third-person survival prototype with day/night cycle, Chomper AI, Cinemachine camera, minimap compass, and hotbar HUD.
-3. **World 3 · Dragon's Reach** (`Unity` / `C#`) — Souls-inspired action RPG featuring a multi-phase dragon boss fight, survival mechanics, and connected levels.
-4. **World 4 · Ruin Heist** (`Unity` / `C#`) — NavMesh stealth-and-escape prototype with guard detection and win/lose loop.
-5. **World 5 · Apex Drift: 3D Car Racing** (`Unity` / `C#`) — 3D arcade racing circuit with custom drift physics, AI waypoint rivals, and lap HUD.
+1. **01 · Wildbound: Creature Quest** (`Roblox Studio` / `Luau`) — Tall-grass creature RPG with ModuleScript registries and fair monetisation.
+2. **02 · Survival Engine** (`Unity 6.3 LTS` / `C#`) — Third-person survival prototype with day/night cycle, Chomper AI, Cinemachine, and 8-slot hotbar.
+3. **03 · Dragon's Reach** (`Unity` / `C#`) — Souls-inspired action RPG with multi-phase Ancient Dragon boss AI and connected levels.
+4. **04 · Ruin Heist** (`Unity` / `C#`) — NavMesh stealth heist loop with guard vision cones and pursuit AI.
+5. **05 · Apex Drift: 3D Car Racing** (`Unity` / `C#`) — 3D arcade circuit with custom vehicle drift physics and AI waypoint rivals.
 
-## Structure
+## Run Locally
 
-```text
-gaming-portfolio/
-├── app.py                   # Interactive Streamlit gaming portfolio
-├── requirements.txt         # Python dependencies (streamlit, pillow)
-├── .streamlit/config.toml   # Dusk dark theme configuration
-├── assets/                  # High-res gameplay screenshots & portrait
-├── index.html               # Standalone static version
-├── style.css
-├── script.js
-└── README.md
+### Static Web App (Vercel / GitHub Pages ready)
+Open `index.html` or run:
+```bash
+npx serve .
 ```
 
-## Run the Streamlit App
-
+### Streamlit Host
 ```bash
-uv venv
-uv pip install -r requirements.txt
 .venv\Scripts\streamlit.exe run app.py
 ```
